@@ -28,18 +28,18 @@ export default function Cell({ index, isCenter, isCoreCenter, placeholder }: Cel
 
   // 배경색 로직
   let bgColor = "bg-white";
-  if (isCoreCenter) bgColor = "bg-primary-100 border-primary-300"; // 정중앙
-  else if (isCenter) bgColor = "bg-gray-100 border-gray-300"; // 각 블록의 중앙
+  if (isCoreCenter) bgColor = "bg-[#dbeafe] border-[#93c5fd]"; // bg-primary-100 border-primary-300
+  else if (isCenter) bgColor = "bg-[#f3f4f6] border-[#d1d5db]"; // bg-gray-100 border-gray-300
 
   return (
     <div
-      className={`relative w-full h-full min-h-[60px] sm:min-h-[80px] border border-gray-200 p-1 flex items-center justify-center ${bgColor}`}
+      className={`relative w-full h-full min-h-[60px] sm:min-h-[80px] border border-[#e5e7eb] p-1 flex items-center justify-center ${bgColor}`}
     >
       <textarea
         ref={textareaRef}
         value={value}
         onChange={handleChange}
-        className="w-full h-full text-center resize-none bg-transparent outline-none text-xs sm:text-sm overflow-hidden break-words leading-tight placeholder:text-gray-400 placeholder:opacity-70"
+        className="w-full h-full text-center resize-none bg-transparent outline-none text-xs sm:text-sm overflow-hidden break-words leading-tight placeholder:text-[#9ca3af] placeholder:opacity-70"
         placeholder={placeholder}
         spellCheck={false}
       />
