@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description: "꿈을 현실로 만드는 9x9 목표 달성 도구",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.png",
   },
 };
 
