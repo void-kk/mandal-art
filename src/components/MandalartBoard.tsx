@@ -2,7 +2,7 @@
 
 import GridBlock from "./GridBlock";
 import { useRef, useState } from "react";
-import html2canvas from "html2canvas";
+import { toPng } from "html-to-image";
 import { Download, Trash2, Loader2 } from "lucide-react";
 import { useMandalartStore } from "@/store/useMandalartStore";
 
@@ -19,45 +19,13 @@ export default function MandalartBoard() {
       // 폰트 로딩 대기 등 안정성을 위해 잠시 지연
       await new Promise((resolve) => setTimeout(resolve, 100));
 
-      const canvas = await html2canvas(boardRef.current, {
-        scale: 2,
-        backgroundColor: "#ffffff", // 배경색 흰색 고정
-        useCORS: true, // 크로스 오리진 이미지 허용
-        logging: false,
-        onclone: (clonedDoc) => {
-          // 복제된 DOM에서 textarea를 div로 변환
-          const textareas = clonedDoc.querySelectorAll("textarea");
-          textareas.forEach((textarea) => {
-            const div = clonedDoc.createElement("div");
-            div.innerText = textarea.value;
-            
-            // 스타일 복사
-            const style = window.getComputedStyle(textarea);
-            div.style.width = "100%";
-            div.style.height = "100%";
-            div.style.display = "flex";
-            div.style.alignItems = "center";
-            div.style.justifyContent = "center";
-            div.style.textAlign = "center";
-            div.style.fontSize = style.fontSize;
-            div.style.fontFamily = style.fontFamily;
-            div.style.fontWeight = style.fontWeight;
-            div.style.lineHeight = style.lineHeight;
-            div.style.color = style.color;
-            div.style.whiteSpace = "pre-wrap"; // 줄바꿈 유지
-            div.style.wordBreak = "break-word"; // 단어 줄바꿈
-            div.style.overflow = "hidden";
-
-            if (textarea.parentNode) {
-              textarea.parentNode.replaceChild(div, textarea);
-            }
-          });
-        },
+      const dataUrl = await toPng(boardRef.current, {
+        cacheBust: true,
+        backgroundColor: "#ffffff",
       });
 
-      const image = canvas.toDataURL("image/png");
       const link = document.createElement("a");
-      link.href = image;
+      link.href = dataUrl;
       link.download = `mandalart-${new Date().toISOString().slice(0, 10)}.png`;
       link.click();
     } catch (err) {
